@@ -14,7 +14,7 @@ gem 'ts-delayed-delta', '~> 2.1'          # Real-time index updates via delayed_
 
 # Cache
 gem 'redis', '~> 5.0'                     # Redis client
-gem 'connection_pool', '~> 2.4'           # Thread-safe Redis pool
+gem 'connection_pool', '~> 3.0'           # Thread-safe Redis pool
 
 # MongoDB (for rake task audit logs)
 gem 'mongoid', '~> 9.0'                   # MongoDB ODM
