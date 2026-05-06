@@ -1,0 +1,22 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: 5
+  username: <%= ENV.fetch("DB_USERNAME") { "root" } %>
+  password: <%= ENV.fetch("DB_PASSWORD") { "Nandita@0805" } %>
+  host: 127.0.0.1
+  port: 3306
+  ssl_mode: DISABLED
+
+development:
+  <<: *default
+  database: bookshelf_development
+  ssl_mode: DISABLED
+
+test:
+  <<: *default
+  database: bookshelf_test
+
+production:
+  <<: *default
+  database: bookshelf_production

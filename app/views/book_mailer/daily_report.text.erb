@@ -1,0 +1,6 @@
+Daily Book Report - <%= @ran_at.strftime('%d %B %Y') %>
+Total books: <%= @total %>
+
+<% @books.each_with_index do |book, i| %>
+<%= i+1 %>. <%= book[:title] %> by <%= book[:author] %>
+<% end %>

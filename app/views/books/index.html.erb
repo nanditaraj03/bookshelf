@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1 class="mb-1">📚 My Bookshelf</h1>
+        <p class="mb-0 opacity-75">Discover and manage your book collection</p>
+      </div>
+      <%= link_to new_book_path, class: 'btn btn-light btn-lg' do %>
+        <i class="fas fa-plus me-2"></i>Add New Book
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% if @books.empty? %>
+  <div class="text-center py-5">
+    <i class="fas fa-book-open fa-5x text-muted mb-4"></i>
+    <h3 class="text-muted">No books yet!</h3>
+    <p class="text-muted">Start building your collection.</p>
+    <%= link_to 'Add First Book', new_book_path, class: 'btn btn-primary btn-lg mt-2' %>
+  </div>
+<% else %>
+  <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    <% @books.each do |book| %>
+      <div class="col">
+        <div class="card h-100">
+          <% if book.cover_image.attached? %>
+            <%= image_tag url_for(book.cover_image), class: 'card-img-top', alt: book.title %>
+          <% else %>
+            <div class="book-cover-placeholder">
+              <i class="fas fa-book"></i>
+            </div>
+          <% end %>
+          <div class="card-body">
+            <span class="badge-language mb-2 d-inline-block"><%= book.language %></span>
+            <h5 class="card-title mt-1"><%= book.title %></h5>
+            <p class="text-muted mb-1"><i class="fas fa-user me-1"></i><%= book.author %></p>
+            <p class="text-muted small"><i class="fas fa-barcode me-1"></i><%= book.isbn %></p>
+          </div>
+          <div class="card-footer bg-transparent border-0 pb-3">
+            <div class="d-flex gap-2">
+              <%= link_to book_path(book), class: 'btn btn-outline-primary btn-sm flex-fill' do %>
+                <i class="fas fa-eye me-1"></i>View
+              <% end %>
+              <%= link_to edit_book_path(book), class: 'btn btn-outline-warning btn-sm flex-fill' do %>
+                <i class="fas fa-edit me-1"></i>Edit
+              <% end %>
+              <%= button_to book_path(book), method: :delete, 
+                  data: { turbo_confirm: 'Are you sure?' },
+                  class: 'btn btn-outline-danger btn-sm flex-fill' do %>
+                <i class="fas fa-trash me-1"></i>Delete
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex justify-content-center mt-4">
+    <%== pagy_bootstrap_nav(@pagy) if defined?(@pagy) %>
+  </div>
+<% end %>

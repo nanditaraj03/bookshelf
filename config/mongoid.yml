@@ -1,0 +1,16 @@
+development:
+  clients:
+    default:
+      uri: mongodb://localhost:27017/bookshelf_development
+      options:
+        server_selection_timeout: 5
+
+test:
+  clients:
+    default:
+      uri: mongodb://localhost:27017/bookshelf_test
+
+production:
+  clients:
+    default:
+      uri: <%= ENV["MONGODB_URI"] %>
