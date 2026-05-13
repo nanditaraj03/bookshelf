@@ -17,7 +17,7 @@ gem 'redis', '~> 5.0'                     # Redis client
 gem 'connection_pool', '~> 2.4'           # Thread-safe Redis pool
 
 # MongoDB (for rake task audit logs)
-gem 'mongoid', '~> 9.0'                   # MongoDB ODM
+gem 'mongoid', '~> 9.1'                   # MongoDB ODM
 
 # Image upload
 gem 'active_storage_validations'
