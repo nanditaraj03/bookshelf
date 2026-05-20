@@ -30,7 +30,7 @@ gem 'delayed_job_active_record', '~> 4.1'
 gem 'letter_opener', group: :development  # Preview emails in browser during dev
 
 # Serialization
-gem 'jbuilder', '~> 2.11'
+gem 'jbuilder', '~> 2.15'
 
 # Pagination
 gem 'kaminari', '~> 1.2'
