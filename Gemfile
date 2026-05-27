@@ -5,7 +5,7 @@ ruby '3.3.11'
 
 gem 'rails', '~> 8.1'
 gem 'mysql2', '~> 0.5'                        
-gem 'puma', '~> 6.0'
+gem 'puma', '~> 8.0'
 
 gem 'tzinfo-data', platforms: %i[ windows jruby ]
 
