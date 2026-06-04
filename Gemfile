@@ -21,7 +21,7 @@ gem 'mongoid', '~> 9.0'                   # MongoDB ODM
 
 # Image upload
 gem 'active_storage_validations'
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.0'
 
 # Background jobs (for delta indexing)
 gem 'delayed_job_active_record', '~> 4.1'
